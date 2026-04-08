@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuizForge</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    margin: 0;
+}
+
+.app {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    background: #38bdf8;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+.section {
+    background: #1e293b;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>📚 QuizForge</h1>
+    <p>Study smarter, not harder</p>
+
+    <!-- PRICING ONLY -->
+   <div class="section" style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+
+    <!-- FREE PLAN -->
+    <div style="background:#0f172a; padding:20px; border-radius:15px; width:200px; box-shadow:0 5px 15px rgba(0,0,0,0.4);">
+        <h3>Free</h3>
+        <h2>$0</h2>
+        <p>✔ Basic quizzes</p>
+        <p>✔ Limited topics</p>
+        <p>✔ Practice mode</p>
+        <button>Start Free</button>
+    </div>
+
+    <!-- PREMIUM PLAN -->
+    <div style="background:#1e40af; padding:20px; border-radius:15px; width:200px; box-shadow:0 5px 20px rgba(0,0,0,0.6); transform:scale(1.05);">
+        <h3>Premium ⭐</h3>
+        <h2>$5/month</h2>
+        <p>✔ Unlimited quizzes</p>
+        <p>✔ All subjects</p>
+        <p>✔ Progress tracking</p>
+        <p>✔ Harder questions</p>
+        <button style="background:#22c55e;">Upgrade</button>
+    </div>
+
+</div>
+
+<script>
+
+let questions = [];
+let index = 0;
+let score = 0;
+
+function startQuiz() {
+    const topic = document.getElementById("topic").value.toLowerCase();
+
+    score = 0;
+    index = 0;
+
+    if (topic.includes("marketing")) {
+        questions = [
+            {q:"What are the 4Ps?",a:["Product, Price, Place, Promotion","Other","Other","Other"],c:"Product, Price, Place, Promotion"},
+            {q:"Target market?",a:["Specific customers","Everyone","Stores","Ads"],c:"Specific customers"},
+            {q:"Branding?",a:["Identity","Price","Place","Ads"],c:"Identity"}
+        ];
+    } else {
+        questions = [
+            {q:"What is "+topic+"?",a:["A","B","C","D"],c:"A"}
+        ];
+    }
+
+    showQuestion();
+}
+
+function showQuestion() {
+    if (index >= questions.length) {
+        document.getElementById("quiz").innerHTML = `<h2>Finished!</h2>`;
+        document.getElementById("score").innerHTML = `Score: ${score}/${questions.length}`;
+        return;
+    }
+
+    let q = questions[index];
+
+    document.getElementById("quiz").innerHTML = `
+        <div class="card">
+            <h3>${q.q}</h3>
+            ${q.a.map(ans => `<button onclick="answer('${ans}','${q.c}')">${ans}</button>`).join("")}
+        </div>
+    `;
+}
+
+function answer(ans, correct) {
+    if (ans === correct) {
+        score++;
+        alert("✅ Correct!");
+    } else {
+        alert("❌ Wrong!");
+    }
+
+    index++;
+    showQuestion();
+}
+
+</script>
+
+</body>
+</html>
